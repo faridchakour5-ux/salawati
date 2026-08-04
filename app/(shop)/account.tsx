@@ -101,6 +101,9 @@ export default function AccountScreen() {
 
   const tierTarget = TIER_TARGET[user.loyaltyTier];
   const staff = isStaffRole(user.role);
+  /* Loyalty is a customer programme: showing an employee a “Platine, 0 pts”
+     card would be nonsense, so the whole block is scoped to real shoppers. */
+  const showLoyalty = user.role === 'customer';
 
   return (
     <Screen>
@@ -128,12 +131,16 @@ export default function AccountScreen() {
               </Text>
               <View style={styles.tags}>
                 <Badge label={ROLE_LABELS[user.role]} tone={staff ? 'primary' : 'neutral'} />
-                <Badge label={`Client depuis ${formatDate(user.createdAt, 'short')}`} tone="neutral" />
+                <Badge
+                  label={`Depuis ${formatDate(user.createdAt, 'short')}`}
+                  tone="neutral"
+                />
               </View>
             </View>
           </Animated.View>
 
           {/* Loyalty */}
+          {showLoyalty && (
           <Animated.View
             entering={FadeInDown.delay(60).duration(320)}
             style={[styles.loyalty, { backgroundColor: theme.colors.primary }]}
@@ -176,6 +183,7 @@ export default function AccountScreen() {
               style={{ alignSelf: 'flex-start', marginTop: spacing.sm }}
             />
           </Animated.View>
+          )}
 
           {/* Quick stats */}
           <View style={styles.statRow}>

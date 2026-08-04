@@ -37,6 +37,11 @@ export interface ProductCoverProps {
   height?: number;
   /** Hides the typography for very small renders (cart rows, search results). */
   compact?: boolean;
+  /**
+   * Draws the “SALAWATI” imprint in the top corner. Off inside `ProductCard`,
+   * where the favourite button already occupies that corner.
+   */
+  showImprint?: boolean;
   style?: StyleProp<ViewStyle>;
   cornerRadius?: number;
 }
@@ -46,6 +51,7 @@ export function ProductCover({
   width,
   height,
   compact = false,
+  showImprint = true,
   style,
   cornerRadius,
 }: ProductCoverProps) {
@@ -100,7 +106,7 @@ export function ProductCover({
           {/* Spine rule — the detail that reads as “book” at thumbnail size. */}
           <View style={[styles.spine, { width: Math.max(3, 5 * scale) }]} />
 
-          {!compact && (
+          {!compact && showImprint && (
             <Text
               variant="caption"
               uppercase
@@ -149,7 +155,7 @@ export function ProductCover({
               color="rgba(255,255,255,0.96)"
             />
           </View>
-          {!compact && (
+          {!compact && showImprint && (
             <Text
               variant="caption"
               uppercase

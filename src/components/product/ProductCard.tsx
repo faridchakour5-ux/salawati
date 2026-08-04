@@ -107,7 +107,13 @@ export function ProductCard({ product, width, style, minimal = false }: ProductC
           { backgroundColor: theme.colors.surfaceAlt, borderRadius: radius.md },
         ]}
       >
-        <ProductCover product={product} width={width} height={coverHeight} cornerRadius={radius.md} />
+        <ProductCover
+          product={product}
+          width={width}
+          height={coverHeight}
+          cornerRadius={radius.md}
+          showImprint={false}
+        />
 
         <View style={styles.badges}>
           {discount !== null && <Badge label={`−${discount} %`} tone="sale" solid />}
@@ -139,7 +145,9 @@ export function ProductCard({ product, width, style, minimal = false }: ProductC
       </View>
 
       <View style={styles.body}>
-        <Text variant="caption" color="muted" numberOfLines={1} uppercase>
+        {/* Forced left alignment: an Arabic subtitle would otherwise flip to
+            the right edge and break the grid's vertical rhythm. */}
+        <Text variant="caption" color="muted" numberOfLines={1} uppercase align="left">
           {product.author ?? product.subtitle ?? 'Papeterie'}
         </Text>
 
@@ -203,7 +211,10 @@ function StockLine({ state, stock }: { state: ReturnType<typeof stockStateOf>; s
   const theme = useTheme();
   const config = {
     'in-stock': { color: theme.colors.success, label: 'En stock' },
-    'low-stock': { color: theme.colors.warning, label: `Plus que ${stock}` },
+    'low-stock': {
+      color: theme.colors.warning,
+      label: stock === 1 ? 'Dernier exemplaire' : `Plus que ${stock}`,
+    },
     'out-of-stock': { color: theme.colors.danger, label: 'Indisponible' },
   }[state];
 

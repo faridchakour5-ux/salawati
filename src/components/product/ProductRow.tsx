@@ -49,7 +49,7 @@ export function ProductRow({
       <ProductCover product={product} width={62} height={82} compact cornerRadius={radius.xs} />
 
       <View style={styles.body}>
-        <Text variant="caption" color="muted" numberOfLines={1} uppercase>
+        <Text variant="caption" color="muted" numberOfLines={1} uppercase align="left">
           {subtitle ?? product.author ?? product.subtitle ?? product.sku}
         </Text>
         <Text variant="subhead" weight="semibold" numberOfLines={2}>

@@ -103,33 +103,77 @@ async function fillFavorites(page) {
   await page.reload({ waitUntil: 'networkidle' });
 }
 
-/** Signs in as the admin demo account by writing the persisted auth state. */
-async function signInAsAdmin(page) {
-  await page.evaluate(() => {
+/**
+ * Demo identities.
+ *
+ * Shop screens are captured as a real customer and back-office screens as the
+ * administrator — showing the admin's loyalty card or the customer's locked
+ * dashboard would document a state no real user ever sees.
+ */
+const ACCOUNTS = {
+  admin: {
+    id: 'usr-admin',
+    fullName: 'Farid Chakour',
+    email: 'admin@salawati.ma',
+    phone: '+212 661 22 45 08',
+    role: 'admin',
+    avatarSeed: 'farid',
+    storeId: 'str-medina',
+    ageDays: 720,
+    loyaltyPoints: 0,
+    loyaltyTier: 'platinum',
+  },
+  customer: {
+    id: 'usr-client',
+    fullName: 'Sanaa Idrissi',
+    email: 'client@salawati.ma',
+    phone: '+212 670 55 21 74',
+    role: 'customer',
+    avatarSeed: 'sanaa',
+    storeId: undefined,
+    ageDays: 260,
+    loyaltyPoints: 1840,
+    loyaltyTier: 'gold',
+  },
+};
+
+async function signInAs(page, which) {
+  const account = ACCOUNTS[which];
+  await page.evaluate((acc) => {
     window.localStorage.setItem(
       '@salawati/auth',
       JSON.stringify({
         state: {
           user: {
-            id: 'usr-admin',
-            fullName: 'Farid Chakour',
-            email: 'admin@salawati.ma',
-            phone: '+212 661 22 45 08',
-            role: 'admin',
-            avatarSeed: 'farid',
-            storeId: 'str-medina',
-            createdAt: new Date(Date.now() - 720 * 86400000).toISOString(),
-            loyaltyPoints: 0,
-            loyaltyTier: 'platinum',
-            addresses: [],
+            id: acc.id,
+            fullName: acc.fullName,
+            email: acc.email,
+            phone: acc.phone,
+            role: acc.role,
+            avatarSeed: acc.avatarSeed,
+            storeId: acc.storeId,
+            createdAt: new Date(Date.now() - acc.ageDays * 86400000).toISOString(),
+            loyaltyPoints: acc.loyaltyPoints,
+            loyaltyTier: acc.loyaltyTier,
+            addresses: [
+              {
+                id: 'adr-1',
+                label: 'Domicile',
+                line1: '18, rue Al Massira, appt 4',
+                city: 'Casablanca',
+                postalCode: '20250',
+                country: 'Maroc',
+                isDefault: true,
+              },
+            ],
             active: true,
           },
-          activeStoreId: 'str-medina',
+          activeStoreId: acc.storeId ?? 'str-medina',
         },
         version: 1,
       }),
     );
-  });
+  }, account);
 }
 
 async function main() {
@@ -155,14 +199,21 @@ async function main() {
 
   /* Prime storage on the origin before any screen needs it. */
   await page.goto(BASE, { waitUntil: 'networkidle' });
-  await signInAsAdmin(page);
 
   const suffix = `${DARK ? '-dark' : ''}${TABLET ? '-tablet' : ''}`;
+  let signedInAs = null;
 
   for (const shot of SHOTS) {
     const url = `${BASE}${shot.path}`;
     process.stdout.write(`→ ${shot.name}${suffix} … `);
     try {
+      /* The connexion screen is the one place we want a signed-out app. */
+      const want = shot.path === '/login' ? null : shot.requiresStaff ? 'admin' : 'customer';
+      if (want !== signedInAs) {
+        if (want) await signInAs(page, want);
+        else await page.evaluate(() => window.localStorage.removeItem('@salawati/auth'));
+        signedInAs = want;
+      }
       await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
       await page.waitForTimeout(shot.wait ?? 1200);
       if (shot.setup) await shot.setup(page);
