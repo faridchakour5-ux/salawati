@@ -9,6 +9,9 @@ capitales, grandes images, étiquettes SALE rouges, beaucoup de respiration.
 
 ---
 
+> 📄 Le périmètre, les règles métier et les critères de réussite sont décrits
+> dans le **[cahier des charges produit (PRD)](docs/PRD.md)**.
+
 ## Sommaire
 
 - [Démarrer](#démarrer)
