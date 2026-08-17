@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ *
+ * Design tokens — palette Anthropic
+ *
+ * Aucun composant ne doit écrire un hexadécimal en dur. Tout part d'ici,
+ * donc changer l'identité visuelle du site reste une modification d'un
+ * seul fichier.
+ *
+ * L'accent « Crail » #D97757 est l'orange de la marque Claude. Il est
+ * rare par construction : boutons d'action, soulignements, lueurs. Jamais
+ * en aplat sur de grandes surfaces — c'est ce qui garde l'effet premium.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Encres — du plus profond (fond de page) au plus clair (bordures hautes) */
+  --color-ink-950: #0a0a09;
+  --color-ink-900: #0f0f0e;
+  --color-ink-850: #141413;
+  --color-ink-800: #1a1a18;
+  --color-ink-750: #1f1f1d;
+  --color-ink-700: #262625;
+  --color-ink-600: #2e2e2b;
+  --color-ink-500: #40403e;
+  --color-ink-400: #56564f;
+
+  /* Accent signature — Crail / Book Cloth / Kraft */
+  --color-crail-200: #f2cbb8;
+  --color-crail-300: #e9a78d;
+  --color-crail-400: #e08e70;
+  --color-crail-500: #d97757;
+  --color-crail-600: #cc785c;
+  --color-crail-700: #a85c42;
+
+  /* Neutres chauds de la marque */
+  --color-kraft: #d4a27f;
+  --color-manilla: #ebdbbc;
+  --color-cloud: #e8e6dc;
+
+  /* Ivoires — texte sur fond sombre */
+  --color-ivory-50: #fafaf7;
+  --color-ivory-100: #f0eee6;
+  --color-ivory-200: #d6d3c8;
+  --color-ivory-300: #b0aea6;
+  --color-ivory-400: #8a8880;
+  --color-ivory-500: #6c6b68;
+
+  /* Typographie */
+  --font-serif: var(--font-fraunces), 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Rayons — généreux, jamais anguleux */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  /* Ombres diffuses — plusieurs couches très douces, aucune ombre dure */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.28), 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 48px -16px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 0 0 1px rgb(217 119 87 / 0.35), 0 8px 40px -8px rgb(217 119 87 / 0.45);
+
+  /* Courbes d'animation */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ *
+ * Tout est dans `@layer base` à dessein : les utilitaires Tailwind
+ * appartiennent à une couche postérieure, donc un composant peut annuler
+ * une règle d'ici avec une simple classe. Sans cette couche, la bague de
+ * focus définie plus bas l'emporterait sur le `outline-none` du champ de
+ * recherche et se doublerait avec sa propre bordure.
+ * ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink-900);
+    color: var(--color-ivory-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Le grain. Une texture très légère posée sur toute la page : c'est ce
+     qui empêche les grands aplats sombres de paraître « plats » et donne
+     l'impression de papier imprimé plutôt que d'écran. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Focus clavier — visible, à l'accent, jamais supprimé. Les rares champs
+     qui gèrent eux-mêmes leur état de focus (la recherche du header, dont
+     c'est le conteneur qui s'allume) l'annulent avec `outline-none`. */
+  :focus-visible {
+    outline: 2px solid var(--color-crail-500);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background-color: var(--color-crail-500);
+    color: var(--color-ink-950);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Utilitaires de composition
+ * ------------------------------------------------------------------ */
+
+/* Glassmorphism — le header et le mini-panier reposent dessus. */
+@utility glass {
+  background-color: rgb(20 20 19 / 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgb(46 46 43 / 0.7);
+}
+
+/**
+ * Panneaux flottants : méga-menu, suggestions de recherche, mini-panier.
+ *
+ * Nettement plus opaques que le header. Un panneau posé au-dessus d'un titre
+ * de sept centimètres de haut doit d'abord rester lisible ; le flou seul n'y
+ * suffit pas, c'est la couche de fond qui fait le travail.
+ */
+@utility glass-panel {
+  background-color: rgb(23 23 21 / 0.96);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgb(52 52 48 / 0.9);
+}
+
+/* Titre en dégradé ivoire → kraft, pour les grandes accroches. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-ivory-50) 0%,
+    var(--color-ivory-100) 45%,
+    var(--color-ivory-300) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Filet de séparation qui s'éteint sur les bords. */
+@utility rule-fade {
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-ink-600) 20%,
+    var(--color-ink-600) 80%,
+    transparent
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Accessibilité — mouvement réduit
+ *
+ * Quand le système demande moins d'animation, on coupe tout : les
+ * transitions CSS, et (côté React) la boucle de rendu 3D via le hook
+ * usePrefersReducedMotion.
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

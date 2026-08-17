@@ -12,6 +12,12 @@ capitales, grandes images, étiquettes SALE rouges, beaucoup de respiration.
 > 📄 Le périmètre, les règles métier et les critères de réussite sont décrits
 > dans le **[cahier des charges produit (PRD)](docs/PRD.md)**.
 
+> 🖥️ Le dépôt héberge aussi un **[site web premium](web/README.md)** (Next.js, Tailwind,
+> React Three Fiber) dans le dossier `web/`. C'est un projet séparé, avec ses propres
+> dépendances et sa propre direction artistique — palette Anthropic, fond encre et
+> accent orange. Les deux applications ne partagent aucun code : travailler sur l'une
+> ne peut pas casser l'autre.
+
 ## Sommaire
 
 - [Démarrer](#démarrer)
