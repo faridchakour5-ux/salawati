@@ -5,16 +5,26 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * `EXPORT_STATIC=1` bascule le projet en export statique : Next écrit un site
- * de fichiers plats dans `out/`, sans serveur. C'est ce qui alimente
- * `tools/inline-export.mjs`, qui replie ensuite tout le site en un seul
- * fichier HTML autonome — pratique pour faire relire la maquette par un lien.
+ * de fichiers plats dans `out/`, sans serveur — de quoi l'héberger n'importe
+ * où, GitHub Pages compris.
  */
 const staticExport = process.env.EXPORT_STATIC === '1';
+
+/**
+ * Préfixe d'adresse, pour les hébergeurs qui servent le site dans un
+ * sous-dossier plutôt qu'à la racine d'un domaine.
+ *
+ * GitHub Pages publie un dépôt sous `https://<compte>.github.io/<dépôt>/`.
+ * Sans ce préfixe, chaque lien et chaque fichier partirait de `/` et
+ * renverrait un 404 : la page s'afficherait sans style et sans 3D.
+ */
+const basePath = process.env.PAGES_BASE_PATH ?? '';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   ...(staticExport ? { output: 'export' } : {}),
+  ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   /**
    * Le dépôt contient aussi l'application mobile Expo à la racine, donc deux
    * `package-lock.json`. On désigne explicitement `web/` comme racine, sinon
