@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
+import { CATEGORIES, PRODUCTS } from '@/lib/catalog';
 import { ButtonLink } from '@/components/ui/Button';
 
 /**
@@ -17,6 +18,45 @@ export const metadata: Metadata = {
   /* Rien à indexer ici : ce sont des pages vides par construction. */
   robots: { index: false, follow: false },
 };
+
+/**
+ * Toutes les adresses vers lesquelles l'interface pointe aujourd'hui.
+ *
+ * Next s'en sert pour prérendre ces pages plutôt que de les fabriquer à
+ * chaque requête, et c'est ce qui rend l'export statique possible — un site
+ * de fichiers plats ne peut pas répondre à une adresse qu'il ne connaît pas
+ * d'avance.
+ */
+export function generateStaticParams() {
+  const fixes = [
+    ['catalogue'],
+    ['compte'],
+    ['panier'],
+    ['recherche'],
+    ['a-propos'],
+    ['librairies'],
+    ['journal'],
+    ['recrutement'],
+    ['professionnels'],
+    ['contact'],
+    ['mentions-legales'],
+    ['confidentialite'],
+    ['cgv'],
+    ['aide', 'livraison'],
+    ['aide', 'retours'],
+    ['aide', 'paiement'],
+    ['aide', 'commande'],
+  ];
+
+  const rayons = CATEGORIES.flatMap((category) => [
+    ['catalogue', category.slug],
+    ...category.children.map((child) => ['catalogue', category.slug, child.slug]),
+  ]);
+
+  const fiches = PRODUCTS.map((product) => ['produit', product.slug]);
+
+  return [...fixes, ...rayons, ...fiches].map((chemin) => ({ chemin }));
+}
 
 export default async function EnConstruction({
   params,

@@ -57,7 +57,10 @@ web/
 │   ├── hooks/                usePrefersReducedMotion
 │   ├── lib/                  catalog.ts (données), format.ts (prix)
 │   └── store/                cart.ts (Zustand + localStorage)
-├── tools/screenshot.mjs      Harnais de captures d'écran
+├── tools/
+│   ├── screenshot.mjs        Harnais de captures d'écran
+│   ├── build-artifact.mjs    Fabrique la page autonome en un fichier
+│   └── artifact/             Remplaçants de next/link et next/dynamic
 └── screenshots/              PNG générés
 ```
 
@@ -105,6 +108,30 @@ Si un serveur tourne déjà : `BASE_URL=http://localhost:3000 npm run screenshot
 
 ---
 
+## Faire relire la maquette par un lien
+
+```bash
+npm run artifact           # écrit artifact/salawati.html — un seul fichier, ~1,3 Mo
+```
+
+La page contient la feuille de style, le JavaScript et la scène 3D. Aucune requête
+réseau hors les polices Google. On peut l'envoyer par message et l'ouvrir depuis un
+téléphone, sans rien installer.
+
+Ce n'est **pas une copie du site** : `tools/build-artifact.mjs` importe `Header`,
+`Hero` et `Footer` depuis `src/` et les compile avec esbuild. Le design ne peut donc
+pas dériver. Deux modules de Next sont remplacés par des versions minimales dans
+`tools/artifact/` — une page sans serveur n'a ni routeur (`next/link` devient une
+balise `<a>`) ni découpage de paquet (`next/dynamic` monte le composant directement).
+
+Pour un vrai hébergement statique plus tard :
+
+```bash
+npm run export             # 65 pages prérendues dans out/
+```
+
+---
+
 ## Choix techniques
 
 **Pourquoi de la géométrie plutôt qu'un modèle 3D importé ?** Un fichier `.glb` de
@@ -116,6 +143,13 @@ en quelques kilo-octets et se recolore depuis la palette.
 côté serveur, qui n'a pas de carte graphique. `next/dynamic` avec `ssr: false` la sort
 du bundle initial : le texte du hero est dans le HTML de départ, la 3D arrive après.
 Si WebGL est indisponible, on garde une lueur à la place — jamais un carré vide.
+
+**Pourquoi un paquet unique pour la page autonome ?** Première tentative : recoller
+l'export statique de Next en un fichier. Elle échoue, et c'est instructif — Next
+découpe le JavaScript en morceaux qu'il va chercher **par leur adresse**, au moment
+où il en a besoin. Le morceau qui contient Three.js n'est même pas mentionné dans le
+HTML. Sans serveur pour les servir, rien ne se charge. D'où le paquet esbuild, sans
+découpage.
 
 **Accessibilité.** Le méga-menu s'ouvre au clavier comme au survol, la recherche suit
 le motif ARIA « combobox » (flèches, Entrée, Échap), et tout mouvement s'arrête quand

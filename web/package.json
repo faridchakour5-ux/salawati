@@ -2,13 +2,15 @@
   "name": "salawati-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Salawati — boutique en ligne premium pour librairie et papeterie",
+  "description": "Salawati \u2014 boutique en ligne premium pour librairie et papeterie",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "screenshots": "node tools/screenshot.mjs"
+    "screenshots": "node tools/screenshot.mjs",
+    "artifact": "node tools/build-artifact.mjs",
+    "export": "EXPORT_STATIC=1 next build"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",
@@ -22,11 +24,13 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.185.0",
+    "esbuild": "^0.28.2",
     "playwright": "^1.62.1",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.3.3",

@@ -37,6 +37,36 @@ interface CartState {
   clearLastAdded: () => void;
 }
 
+/**
+ * Stockage tolérant aux pannes.
+ *
+ * `localStorage` n'est pas toujours accessible : navigation privée sur Safari,
+ * cookies tiers bloqués, page affichée dans un cadre isolé — la simple lecture
+ * de `window.localStorage` peut lever une exception. Dans ce cas on retombe sur
+ * une mémoire volatile : le panier fonctionne, il ne survit juste pas au
+ * rafraîchissement. Mieux vaut ça qu'une page blanche.
+ */
+function safeStorage(): Storage {
+  try {
+    const probe = '__salawati_probe__';
+    window.localStorage.setItem(probe, probe);
+    window.localStorage.removeItem(probe);
+    return window.localStorage;
+  } catch {
+    const memory = new Map<string, string>();
+    return {
+      get length() {
+        return memory.size;
+      },
+      clear: () => memory.clear(),
+      getItem: (key) => memory.get(key) ?? null,
+      key: (index) => [...memory.keys()][index] ?? null,
+      removeItem: (key) => void memory.delete(key),
+      setItem: (key, value) => void memory.set(key, value),
+    };
+  }
+}
+
 export const useCart = create<CartState>()(
   persist(
     (set) => ({
@@ -84,7 +114,7 @@ export const useCart = create<CartState>()(
     }),
     {
       name: 'salawati.cart',
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(safeStorage),
       /* `lastAdded` est un état d'animation, pas une donnée : on ne le persiste pas. */
       partialize: (state) => ({ lines: state.lines }),
     },

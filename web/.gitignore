@@ -1,9 +1,19 @@
 node_modules/
 .next/
-out/
 dist/
 next-env.d.ts
 *.tsbuildinfo
 .env
 .env.local
 .DS_Store
+
+# Sorties de build régénérables.
+#   out/      → npm run export
+#   artifact/ → npm run artifact
+#
+# Deux pièges évités ici : pas de commentaire en fin de ligne (git le prendrait
+# pour une partie du motif), et une barre oblique en tête pour ancrer le motif
+# à ce dossier — sans elle, `artifact/` masquerait aussi `tools/artifact/`.
+/out/
+/artifact/
+/.artifact-cache/
