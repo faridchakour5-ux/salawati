@@ -32,12 +32,12 @@ export function Newsletter() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full
-          bg-crail-500/12 blur-3xl"
+          bg-cloth-500/12 blur-3xl"
       />
 
       <div className="relative grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
-          <p className="text-[0.6875rem] uppercase tracking-[0.18em] text-crail-400">
+          <p className="text-[0.6875rem] uppercase tracking-[0.18em] text-cloth-400">
             Le carnet de Salawati
           </p>
           <h2 className="mt-3 font-serif text-2xl leading-snug text-ivory-50 sm:text-3xl">
@@ -55,10 +55,10 @@ export function Newsletter() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             role="status"
-            className="flex items-center gap-3 rounded-lg border border-crail-500/40
-              bg-crail-500/10 px-5 py-4 text-sm text-ivory-100"
+            className="flex items-center gap-3 rounded-lg border border-cloth-500/40
+              bg-cloth-500/10 px-5 py-4 text-sm text-ivory-100"
           >
-            <Check size={18} aria-hidden="true" className="shrink-0 text-crail-400" />
+            <Check size={18} aria-hidden="true" className="shrink-0 text-cloth-400" />
             C&apos;est noté. Vous recevrez la prochaine lettre.
           </motion.p>
         ) : (
@@ -68,7 +68,7 @@ export function Newsletter() {
             </label>
             <div
               className="flex h-14 items-center gap-2 rounded-full border border-ink-500
-                bg-ink-900 pl-5 pr-2 transition-colors duration-300 focus-within:border-crail-500/70"
+                bg-ink-900 pl-5 pr-2 transition-colors duration-300 focus-within:border-cloth-500/70"
             >
               <input
                 id="newsletter-email"
@@ -89,9 +89,9 @@ export function Newsletter() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-crail-500 px-5
+                className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-cloth-500 px-5
                   text-sm font-medium text-ink-950 transition-all duration-300
-                  hover:bg-crail-400 disabled:opacity-60"
+                  hover:bg-cloth-400 disabled:opacity-60"
               >
                 {status === 'sending' ? 'Envoi…' : "S'inscrire"}
                 <ArrowRight size={15} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function Newsletter() {
             </div>
 
             {status === 'error' && (
-              <p id="newsletter-error" role="alert" className="mt-2 pl-5 text-xs text-crail-300">
+              <p id="newsletter-error" role="alert" className="mt-2 pl-5 text-xs text-cloth-300">
                 Cette adresse ne ressemble pas à un e-mail valide.
               </p>
             )}

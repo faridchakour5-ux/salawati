@@ -113,6 +113,22 @@ export function categoryBySlug(slug: string): Category | undefined {
   return CATEGORIES.find((category) => category.slug === slug);
 }
 
+/**
+ * Remonte d'un rayon de second niveau à son rayon principal.
+ *
+ * Un produit ne porte que sa catégorie fine (`romans`, `plumes`) ; la vitrine,
+ * elle, raisonne par grande famille. Plutôt que de dupliquer la
+ * correspondance ailleurs, on la déduit de l'arbre déclaré plus haut : il
+ * reste la seule source de vérité.
+ */
+export function familyOf(categorySlug: string): Category | undefined {
+  return CATEGORIES.find(
+    (category) =>
+      category.slug === categorySlug ||
+      category.children.some((child) => child.slug === categorySlug),
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Produits                                                            */
 /* ------------------------------------------------------------------ */

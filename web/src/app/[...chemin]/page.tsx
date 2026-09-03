@@ -67,7 +67,7 @@ export default async function EnConstruction({
 
   return (
     <section className="mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-5 py-32 sm:px-6">
-      <p className="text-[0.6875rem] uppercase tracking-[0.18em] text-crail-400">
+      <p className="text-[0.6875rem] uppercase tracking-[0.18em] text-cloth-400">
         /{chemin.join('/')}
       </p>
       <h1 className="mt-4 font-serif text-4xl leading-tight text-ivory-50 sm:text-5xl">

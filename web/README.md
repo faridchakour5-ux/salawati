@@ -36,6 +36,17 @@ d'aller plus loin :
   titre qui apparaît mot par mot, bouton avec lueur au survol
 - **Footer** — bloc lettre d'information, badges de confiance, colonnes de liens
 
+Puis la page d'accueil complète, en cinq temps :
+
+1. **Rayons** — cinq cartes, la première sur deux colonnes ; les sous-rayons se
+   déplient au survol
+2. **Sélection** — huit articles, cartes à inclinaison 3D et reflet qui suit le
+   pointeur, ajout au panier depuis la grille
+3. **Manifeste** — la respiration de la page : une phrase en grand, révélée ligne
+   par ligne, sur un halo en parallaxe
+4. **Rentrée** — un seul bandeau promotionnel, daté
+5. **Avis** — trois clients, trois histoires précises
+
 Pas encore fait : catalogue, fiche produit, panier, commande, espace client, admin,
 Firebase, paiement.
 
@@ -53,8 +64,9 @@ web/
 │   ├── components/
 │   │   ├── layout/           Header, MegaMenu, SearchBar, CartButton, Footer, Newsletter
 │   │   ├── hero/             Hero (texte + mise en page) et HeroScene (la 3D)
-│   │   └── ui/               Logo, Button, Reveal, BrandIcons
-│   ├── hooks/                usePrefersReducedMotion
+│   │   ├── home/             Categories, Featured, Manifesto, Promo, Reviews
+│   │   └── ui/               Logo, Button, Reveal, TiltCard, ProductCover, SectionHeading
+│   ├── hooks/                usePrefersReducedMotion, useParallax
 │   ├── lib/                  catalog.ts (données), format.ts (prix)
 │   └── store/                cart.ts (Zustand + localStorage)
 ├── tools/
@@ -66,23 +78,35 @@ web/
 
 ---
 
-## Le système de couleurs
+## Le système de couleurs — palette « Reliure »
 
-La palette est celle de la marque **Anthropic** — fonds encre, texte ivoire, et
-l'orange *Crail* `#D97757` comme unique accent.
+Les matières d'un atelier de reliure : encre d'imprimerie, papier ivoire, toile de
+couverture, kraft, chemise manille. Le nom des jetons dit la matière, pas la marque
+dont ils sont issus.
 
 | Rôle | Jeton | Hex |
 |------|-------|-----|
-| Fond de page | `ink-900` | `#0F0F0E` |
-| Surface | `ink-850` | `#141413` |
-| Surface haute | `ink-700` | `#262625` |
-| Bordure | `ink-600` | `#2E2E2B` |
-| **Accent** | `crail-500` | `#D97757` |
-| Accent profond | `crail-600` | `#CC785C` |
-| Accent doux | `kraft` | `#D4A27F` |
-| Rehaut | `manilla` | `#EBDBBC` |
+| Fond de page | `ink-900` | `#100F0D` |
+| Surface | `ink-850` | `#151412` |
+| Surface haute | `ink-700` | `#282621` |
+| Bordure | `ink-600` | `#302D27` |
+| **Accent — toile de reliure** | `cloth-500` | `#D97757` |
+| Accent profond | `cloth-600` | `#CC785C` |
+| Kraft | `kraft` | `#D4A27F` |
+| Manille | `manilla` | `#EBDBBC` |
 | Texte | `ivory-100` | `#F0EEE6` |
 | Texte secondaire | `ivory-300` | `#B0AEA6` |
+
+**Deux couleurs de service**, qui ne servent qu'à dire quelque chose de précis :
+
+| Rôle | Jeton | Hex |
+|------|-------|-----|
+| Disponibilité | `sage-400` | `#93B183` |
+| Promotion, prix barré | `garnet-500` / `garnet-400` | `#B83F38` / `#E0645C` |
+
+Sans elles, une étiquette « −17 % » crierait dans la couleur des boutons d'achat, et
+le regard ne saurait plus quoi suivre. Les gris de la rampe `ink` portent tous une
+pointe de chaud : un gris neutre paraît bleu à côté d'une page imprimée.
 
 Tout est déclaré dans le bloc `@theme` de `src/app/globals.css`. Changer une valeur
 là-bas se répercute partout — **aucun composant n'écrit un hexadécimal en dur.**

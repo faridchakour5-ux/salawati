@@ -93,7 +93,7 @@ export function MegaMenu() {
             <div className="glass-panel mx-auto mt-2 max-w-6xl overflow-hidden rounded-xl shadow-[var(--shadow-lift)]">
               <div className="grid gap-8 p-8 md:grid-cols-[1.6fr_1fr]">
                 <div>
-                  <p className="text-[0.6875rem] uppercase tracking-[0.18em] text-crail-400">
+                  <p className="text-[0.6875rem] uppercase tracking-[0.18em] text-cloth-400">
                     {active.name}
                   </p>
                   <p className="mt-1.5 font-serif text-lg text-ivory-100">{active.tagline}</p>
@@ -124,7 +124,7 @@ export function MegaMenu() {
                     href={`/catalogue/${active.slug}`}
                     onClick={() => setOpenSlug(null)}
                     className="mt-5 inline-flex items-center gap-2 px-3 text-[0.8125rem]
-                      text-crail-400 transition-colors hover:text-crail-300"
+                      text-cloth-400 transition-colors hover:text-cloth-300"
                   >
                     Tout voir dans {active.name}
                     <ArrowRight size={14} aria-hidden="true" />
@@ -142,8 +142,8 @@ export function MegaMenu() {
                   <div
                     aria-hidden="true"
                     className="absolute -right-16 -top-16 h-48 w-48 rounded-full
-                      bg-crail-500/12 blur-3xl transition-all duration-700
-                      group-hover:bg-crail-500/20"
+                      bg-cloth-500/12 blur-3xl transition-all duration-700
+                      group-hover:bg-cloth-500/20"
                   />
                   <p className="relative text-[0.6875rem] uppercase tracking-[0.18em] text-kraft">
                     Sélection de la maison
@@ -151,7 +151,7 @@ export function MegaMenu() {
                   <p className="relative mt-2 font-serif text-xl leading-snug text-ivory-50">
                     Ce que nos libraires gardent près de la caisse.
                   </p>
-                  <span className="relative mt-4 inline-flex items-center gap-2 text-[0.8125rem] text-crail-400">
+                  <span className="relative mt-4 inline-flex items-center gap-2 text-[0.8125rem] text-cloth-400">
                     Découvrir
                     <ArrowRight
                       size={14}

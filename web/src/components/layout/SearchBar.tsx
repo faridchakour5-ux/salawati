@@ -74,7 +74,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
     <div ref={containerRef} className="relative w-full">
       <div
         className={`flex items-center gap-2.5 rounded-full border border-ink-600/80 bg-ink-850/60
-          px-4 transition-colors duration-300 focus-within:border-crail-500/60
+          px-4 transition-colors duration-300 focus-within:border-cloth-500/60
           focus-within:bg-ink-800/80 ${compact ? 'h-11' : 'h-10'}`}
       >
         <Search size={16} className="shrink-0 text-ivory-400" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function SearchBar({ compact = false }: { compact?: boolean }) {
                     >
                       <span className="flex items-baseline justify-between gap-4">
                         <span className="truncate text-sm text-ivory-100">{product.name}</span>
-                        <span className="shrink-0 text-sm tabular-nums text-crail-400">
+                        <span className="shrink-0 text-sm tabular-nums text-cloth-400">
                           {formatMoney(product.price)}
                         </span>
                       </span>
@@ -206,7 +206,7 @@ function Option({
       href={href}
       onClick={onSelect}
       className={`flex flex-col gap-0.5 rounded-sm px-3 py-2 transition-colors duration-200
-        ${active ? 'bg-crail-500/12' : 'hover:bg-ink-700/70'}`}
+        ${active ? 'bg-cloth-500/12' : 'hover:bg-ink-700/70'}`}
     >
       {children}
     </Link>

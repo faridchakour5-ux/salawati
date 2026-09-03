@@ -64,7 +64,7 @@ export function Hero() {
               bg-ink-850/60 px-3.5 py-1.5 text-[0.6875rem] uppercase tracking-[0.16em] text-ivory-300
               backdrop-blur-sm"
           >
-            <Sparkles size={12} aria-hidden="true" className="text-crail-400" />
+            <Sparkles size={12} aria-hidden="true" className="text-cloth-400" />
             Librairie &amp; papeterie · Casablanca
           </motion.p>
 
@@ -87,7 +87,7 @@ export function Hero() {
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className={`mr-[0.28em] inline-block ${
-                        isAccent ? 'italic text-crail-500' : 'text-gradient'
+                        isAccent ? 'italic text-cloth-500' : 'text-gradient'
                       }`}
                     >
                       {word}
@@ -131,15 +131,15 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.75rem] text-ivory-400"
           >
             <li className="flex items-center gap-2">
-              <PackageCheck size={14} aria-hidden="true" className="text-crail-400" />
+              <PackageCheck size={14} aria-hidden="true" className="text-cloth-400" />
               Retrait en une heure
             </li>
             <li className="flex items-center gap-2">
-              <ShieldCheck size={14} aria-hidden="true" className="text-crail-400" />
+              <ShieldCheck size={14} aria-hidden="true" className="text-cloth-400" />
               Paiement sécurisé
             </li>
             <li className="flex items-center gap-2">
-              <span aria-hidden="true" className="text-crail-400">
+              <span aria-hidden="true" className="text-cloth-400">
                 ·
               </span>
               4 200 références en stock
@@ -175,7 +175,7 @@ export function Hero() {
 function SceneFallback() {
   return (
     <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
-      <div className="h-56 w-56 animate-pulse rounded-full bg-crail-500/10 blur-3xl sm:h-80 sm:w-80" />
+      <div className="h-56 w-56 animate-pulse rounded-full bg-cloth-500/10 blur-3xl sm:h-80 sm:w-80" />
     </div>
   );
 }

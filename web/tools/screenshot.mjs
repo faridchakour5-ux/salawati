@@ -190,15 +190,107 @@ const SHOTS = [
     fullPage: true,
     async setup(page) {
       await settleScene(page);
-      /* Un aller-retour de défilement déclenche les apparitions du footer
-         avant la capture pleine hauteur, sinon elles restent à zéro opacité. */
-      await page.evaluate(() => window.scrollTo({ top: 99999, behavior: 'instant' }));
-      await page.waitForTimeout(1400);
-      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      /* Un aller-retour de défilement déclenche les apparitions de toute la
+         page avant la capture pleine hauteur, sinon elles restent à zéro
+         opacité — elles n'ont jamais croisé le cadre. */
+      await revealWholePage(page);
+    },
+  },
+  {
+    name: '13-categories-desktop',
+    viewport: DESKTOP,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'Cinq rayons');
+      /* On survole la grande carte pour documenter l'état actif : liseré qui
+         s'allume, lueur d'angle, sous-rayons qui se déplient. */
+      await page.getByRole('heading', { name: 'Livres', exact: true }).hover();
       await page.waitForTimeout(900);
     },
   },
+  {
+    name: '14-selection-desktop',
+    viewport: DESKTOP,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'Ce qui sort le plus');
+      /* Le survol d'une carte déclenche l'inclinaison 3D et le reflet.
+         On vise la couverture : le titre du produit est désormais réservé aux
+         lecteurs d'écran et n'a plus de surface à survoler. */
+      await page.getByText('Coran relié cuir, tranche dorée').first().hover();
+      await page.mouse.move(430, 620);
+      await page.waitForTimeout(900);
+    },
+  },
+  {
+    name: '15-manifeste-desktop',
+    viewport: DESKTOP,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'Une librairie ne vend pas');
+      await page.waitForTimeout(1200);
+    },
+  },
+  {
+    name: '16-rentree-desktop',
+    viewport: DESKTOP,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'La liste de rentrée');
+      await page.waitForTimeout(1100);
+    },
+  },
+  {
+    name: '17-avis-desktop',
+    viewport: DESKTOP,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'Trois clients, trois histoires');
+      await page.waitForTimeout(1100);
+    },
+  },
+  {
+    name: '18-categories-mobile',
+    viewport: MOBILE,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'Cinq rayons');
+      await page.waitForTimeout(900);
+    },
+  },
+  {
+    name: '19-selection-mobile',
+    viewport: MOBILE,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'Ce qui sort le plus');
+      await page.waitForTimeout(900);
+    },
+  },
+  {
+    name: '20-manifeste-mobile',
+    viewport: MOBILE,
+    async setup(page) {
+      await settleScene(page);
+      await scrollToSection(page, 'Une librairie ne vend pas');
+      await page.waitForTimeout(1100);
+    },
+  },
 ];
+
+/**
+ * Amène une section dans le cadre puis laisse ses animations se jouer.
+ *
+ * Les apparitions se déclenchent à l'entrée dans le cadre : un saut direct en
+ * bas de page les capturerait à mi-course, ou pas du tout. On vise donc le
+ * titre, et on attend.
+ */
+async function scrollToSection(page, headingText) {
+  const heading = page.getByText(headingText, { exact: false }).first();
+  await heading.scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy({ top: -120, behavior: 'instant' }));
+  await page.waitForTimeout(1400);
+}
 
 /**
  * Attend que la scène 3D ait vraiment produit une image.
@@ -208,6 +300,22 @@ const SHOTS = [
  * taille, puis on laisse quelques images passer pour que l'apparition du
  * titre et les ombres de contact soient stabilisées.
  */
+/**
+ * Fait défiler la page de haut en bas pour déclencher toutes les apparitions,
+ * puis remonte. Nécessaire avant une capture pleine hauteur.
+ */
+async function revealWholePage(page) {
+  const height = await page.evaluate(() => document.body.scrollHeight);
+  const step = 600;
+  for (let y = 0; y < height; y += step) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+    await page.waitForTimeout(180);
+  }
+  await page.waitForTimeout(900);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(700);
+}
+
 async function settleScene(page) {
   await page
     .waitForFunction(

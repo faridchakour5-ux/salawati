@@ -1,40 +1,65 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------ *
- * Design tokens — palette Anthropic
+ * Jetons de design — palette « Reliure »
  *
- * Aucun composant ne doit écrire un hexadécimal en dur. Tout part d'ici,
- * donc changer l'identité visuelle du site reste une modification d'un
- * seul fichier.
+ * Aucun composant n'écrit un hexadécimal en dur. Tout part d'ici : changer
+ * l'identité visuelle du site reste la modification d'un seul fichier.
  *
- * L'accent « Crail » #D97757 est l'orange de la marque Claude. Il est
- * rare par construction : boutons d'action, soulignements, lueurs. Jamais
- * en aplat sur de grandes surfaces — c'est ce qui garde l'effet premium.
+ * La palette est celle d'un atelier de reliure — encre d'imprimerie, papier
+ * ivoire, toile de couverture, kraft, chemise manille. Ce n'est pas une
+ * décoration plaquée sur une librairie : ce sont les matières qu'elle
+ * manipule tous les jours.
  * ------------------------------------------------------------------ */
 @theme {
-  /* Encres — du plus profond (fond de page) au plus clair (bordures hautes) */
+  /* ---------------------------------------------------------------- *
+   * Encres
+   *
+   * Un gris neutre sur un écran paraît bleu à côté d'une page imprimée.
+   * Toute la rampe porte donc une pointe de chaud : c'est la couleur de
+   * l'encre sur du papier, pas celle d'un écran éteint.
+   * ---------------------------------------------------------------- */
   --color-ink-950: #0a0a09;
-  --color-ink-900: #0f0f0e;
-  --color-ink-850: #141413;
-  --color-ink-800: #1a1a18;
-  --color-ink-750: #1f1f1d;
-  --color-ink-700: #262625;
-  --color-ink-600: #2e2e2b;
-  --color-ink-500: #40403e;
-  --color-ink-400: #56564f;
+  --color-ink-900: #100f0d;
+  --color-ink-850: #151412;
+  --color-ink-800: #1b1a17;
+  --color-ink-750: #201f1b;
+  --color-ink-700: #282621;
+  --color-ink-600: #302d27;
+  --color-ink-500: #43403a;
+  --color-ink-400: #59554d;
 
-  /* Accent signature — Crail / Book Cloth / Kraft */
-  --color-crail-200: #f2cbb8;
-  --color-crail-300: #e9a78d;
-  --color-crail-400: #e08e70;
-  --color-crail-500: #d97757;
-  --color-crail-600: #cc785c;
-  --color-crail-700: #a85c42;
+  /* ---------------------------------------------------------------- *
+   * Toile de reliure — l'accent signature
+   *
+   * La couleur des couvertures toilées et du cuir teint. Réservée aux
+   * actions : boutons, liens, lueurs. Jamais en aplat sur de grandes
+   * surfaces — c'est sa rareté qui la rend chère.
+   * ---------------------------------------------------------------- */
+  --color-cloth-200: #f2cbb8;
+  --color-cloth-300: #e9a78d;
+  --color-cloth-400: #e08e70;
+  --color-cloth-500: #d97757;
+  --color-cloth-600: #cc785c;
+  --color-cloth-700: #a85c42;
 
-  /* Neutres chauds de la marque */
+  /* Neutres chauds — papier kraft, chemise manille */
   --color-kraft: #d4a27f;
   --color-manilla: #ebdbbc;
   --color-cloud: #e8e6dc;
+
+  /* ---------------------------------------------------------------- *
+   * Couleurs de service
+   *
+   * Une boutique a besoin de dire « disponible » et « soldé » sans
+   * emprunter la couleur de ses boutons. Sans elles, une étiquette de
+   * promotion crie aussi fort qu'un appel à l'action, et le regard ne
+   * sait plus où aller.
+   * ---------------------------------------------------------------- */
+  --color-sage-400: #93b183;
+  --color-sage-600: #4f6b45;
+  --color-garnet-400: #e0645c;
+  --color-garnet-500: #b83f38;
 
   /* Ivoires — texte sur fond sombre */
   --color-ivory-50: #fafaf7;
@@ -112,13 +137,13 @@
      qui gèrent eux-mêmes leur état de focus (la recherche du header, dont
      c'est le conteneur qui s'allume) l'annulent avec `outline-none`. */
   :focus-visible {
-    outline: 2px solid var(--color-crail-500);
+    outline: 2px solid var(--color-cloth-500);
     outline-offset: 3px;
     border-radius: var(--radius-xs);
   }
 
   ::selection {
-    background-color: var(--color-crail-500);
+    background-color: var(--color-cloth-500);
     color: var(--color-ink-950);
   }
 }

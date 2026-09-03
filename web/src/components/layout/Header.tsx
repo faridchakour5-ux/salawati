@@ -40,7 +40,7 @@ export function Header() {
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200]
-          focus:rounded-full focus:bg-crail-500 focus:px-5 focus:py-2.5 focus:text-sm
+          focus:rounded-full focus:bg-cloth-500 focus:px-5 focus:py-2.5 focus:text-sm
           focus:font-medium focus:text-ink-950"
       >
         Aller au contenu
@@ -58,7 +58,7 @@ export function Header() {
         >
           <p className="flex items-center justify-center gap-2 px-4 py-2 text-center text-[0.6875rem]
             tracking-[0.08em] text-ivory-300">
-            <Truck size={13} aria-hidden="true" className="text-crail-400" />
+            <Truck size={13} aria-hidden="true" className="text-cloth-400" />
             Livraison offerte dès 300 DH · Retrait en une heure à Casablanca
           </p>
         </div>
@@ -246,7 +246,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
                 className="flex items-center gap-3 rounded-md px-3 py-3 text-sm text-ivory-200
                   transition-colors hover:bg-ink-800"
               >
-                <User size={18} aria-hidden="true" className="text-crail-400" />
+                <User size={18} aria-hidden="true" className="text-cloth-400" />
                 Mon compte
               </Link>
             </div>

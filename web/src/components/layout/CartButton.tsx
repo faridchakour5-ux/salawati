@@ -83,7 +83,7 @@ export function CartButton() {
               exit={{ scale: 0, opacity: 0 }}
               transition={{ duration: lastAdded ? 0.55 : 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="absolute -right-0.5 -top-0.5 flex h-[1.125rem] min-w-[1.125rem]
-                items-center justify-center rounded-full bg-crail-500 px-1
+                items-center justify-center rounded-full bg-cloth-500 px-1
                 text-[0.625rem] font-semibold tabular-nums text-ink-950"
             >
               {count}
@@ -131,7 +131,7 @@ export function CartButton() {
                         type="button"
                         onClick={() => remove(line.productId)}
                         aria-label={`Retirer ${line.name} du panier`}
-                        className="shrink-0 rounded-full p-1 text-ivory-500 transition-colors hover:text-crail-400"
+                        className="shrink-0 rounded-full p-1 text-ivory-500 transition-colors hover:text-cloth-400"
                       >
                         <Trash2 size={14} aria-hidden="true" />
                       </button>

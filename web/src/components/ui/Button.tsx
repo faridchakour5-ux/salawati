@@ -22,10 +22,10 @@ const BASE =
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-crail-500 text-ink-950 hover:bg-crail-400 ' +
+    'bg-cloth-500 text-ink-950 hover:bg-cloth-400 ' +
     'shadow-[0_2px_10px_-2px_rgba(217,119,87,0.5)] hover:-translate-y-0.5',
   outline:
-    'border border-ink-500 text-ivory-100 hover:border-crail-500/70 hover:text-crail-300 ' +
+    'border border-ink-500 text-ivory-100 hover:border-cloth-500/70 hover:text-cloth-300 ' +
     'bg-ink-850/40 hover:bg-ink-800/60',
   ghost: 'text-ivory-300 hover:text-ivory-50 hover:bg-ink-800/70',
 };
@@ -41,7 +41,7 @@ function classesFor({ variant = 'primary', size = 'md', glow = false, className 
      aucune ombre dure, et elle ne participe pas au flux de la mise en page. */
   const glowClasses = glow
     ? 'before:absolute before:inset-0 before:-z-10 before:rounded-full ' +
-      'before:bg-crail-500/45 before:blur-xl before:opacity-0 ' +
+      'before:bg-cloth-500/45 before:blur-xl before:opacity-0 ' +
       'before:transition-opacity before:duration-500 hover:before:opacity-100'
     : '';
 

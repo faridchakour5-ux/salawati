@@ -59,7 +59,7 @@ export function Footer() {
                 <span
                   aria-hidden="true"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full
-                    border border-ink-600 bg-ink-850 text-crail-400"
+                    border border-ink-600 bg-ink-850 text-cloth-400"
                 >
                   <Icon size={17} />
                 </span>
@@ -86,7 +86,7 @@ export function Footer() {
             <a
               href="tel:+212522000000"
               className="mt-5 inline-flex items-center gap-2 text-sm text-ivory-300
-                transition-colors hover:text-crail-400"
+                transition-colors hover:text-cloth-400"
             >
               <Phone size={14} aria-hidden="true" />
               +212 522 00 00 00
@@ -102,7 +102,7 @@ export function Footer() {
                     aria-label={label}
                     className="flex h-10 w-10 items-center justify-center rounded-full border
                       border-ink-700 text-ivory-300 transition-all duration-300
-                      hover:border-crail-500/60 hover:text-crail-400"
+                      hover:border-cloth-500/60 hover:text-cloth-400"
                   >
                     <Icon size={16} aria-hidden="true" />
                   </a>
@@ -177,7 +177,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
     <li>
       <Link
         href={href}
-        className="text-sm text-ivory-300 transition-colors duration-300 hover:text-crail-400"
+        className="text-sm text-ivory-300 transition-colors duration-300 hover:text-cloth-400"
       >
         {children}
       </Link>

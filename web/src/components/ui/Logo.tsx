@@ -28,7 +28,7 @@ export function Logo({ className = '' }: { className?: string }) {
         viewBox="0 0 32 32"
         fill="none"
         aria-hidden="true"
-        className="shrink-0 text-crail-500 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-110"
+        className="shrink-0 text-cloth-500 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-110"
       >
         {/* Un livre ouvert : deux pages qui se rejoignent sur une reliure. */}
         <motion.path
