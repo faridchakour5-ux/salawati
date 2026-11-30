@@ -1,0 +1,69 @@
+CORRIGER UNE THÈSE ENTIÈRE AVEC CLAUDE (mot par mot)
+=====================================================
+
+Il n'existe pas un seul skill magique, mais on combine :
+Claude Code + conversion du livre en texte + commande personnalisée.
+
+Skills utiles déjà disponibles :
+- docx : lit/modifie les fichiers Word (corrections suivies)
+- pdf : lit les PDF
+- skill-creator : crée un skill sur mesure "relecture-these"
+
+
+ÉTAPE 1 - Préparer les fichiers
+-------------------------------
+mkdir these && cd these
+pandoc these.docx -t markdown -o these.md
+
+Découper en un fichier par chapitre : ch1.md, ch2.md, ch3.md...
+(Un livre entier est trop long pour une seule conversation.)
+
+
+ÉTAPE 2 - Créer le fichier CLAUDE.md (à la racine du dossier)
+-------------------------------------------------------------
+Tu es relecteur de thèse de doctorat.
+- Corrige orthographe, grammaire, conjugaison, ponctuation, typographie.
+- Ne change JAMAIS le sens scientifique ni les chiffres.
+- N'invente JAMAIS une référence bibliographique.
+- Signale (sans corriger) : incohérences, répétitions, phrases ambiguës,
+  chiffres contradictoires.
+- Langue : français académique.
+
+
+ÉTAPE 3 - Créer la commande /relire
+-----------------------------------
+Fichier : .claude/commands/relire.md
+
+Relis le fichier $ARGUMENTS phrase par phrase, mot par mot.
+Pour chaque erreur, donne : ligne | texte original | correction | raison.
+Applique les corrections dans un nouveau fichier $ARGUMENTS.corrige.md
+et écris un rapport dans rapport_$ARGUMENTS.md.
+
+
+ÉTAPE 4 - Lancer la correction, chapitre par chapitre
+-----------------------------------------------------
+claude
+> /relire ch1.md
+> /relire ch2.md
+> /relire ch3.md
+
+
+ÉTAPE 5 - Vérifications sur tout le livre
+-----------------------------------------
+> Vérifie la cohérence de tout le livre : terminologie, abréviations,
+  numérotation des figures et tableaux, citations vs bibliographie.
+
+
+ÉTAPE 6 - Reconstruire le fichier Word
+--------------------------------------
+pandoc ch1.corrige.md ch2.corrige.md -o these_corrigee.docx
+
+
+CONSEILS IMPORTANTS
+-------------------
+1. Faire plusieurs passes : orthographe, puis style, puis cohérence.
+2. Toujours relire les corrections : Claude peut se tromper sur les termes
+   techniques et les chiffres. Validation finale humaine (directeur de thèse).
+3. Vérifier la bibliographie à la main (ex. avec Zotero).
+4. Données confidentielles : vérifier la politique de l'université avant
+   d'envoyer le texte à une IA.
